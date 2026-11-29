@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -136,6 +135,7 @@ app.use(express.json({ limit: '1mb' }));
 // CORS
 const configuredOrigins = (process.env.CORS_ALLOWED_ORIGINS || '')
   .split(',').map(value => value.trim()).filter(Boolean);
+
 const allowedOrigins = new Set([
   'http://localhost:8000',
   'http://127.0.0.1:8000',
@@ -181,6 +181,36 @@ app.use(session({
 // Static files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Public website files live in the repository root (one level above this server).
+// Only expose the site's required files and folders; do not expose the whole repo.
+const siteRoot = path.resolve(__dirname, '..');
+
+app.use('/assets', express.static(path.join(siteRoot, 'assets')));
+app.use('/PDF', express.static(path.join(siteRoot, 'PDF')));
+
+const publicSiteFiles = [
+  'styles.css',
+  'site-app.js',
+  'news.html',
+  'province-intro (1).html',
+  'favicon-full-logo (1).ico'
+];
+
+for (const file of publicSiteFiles) {
+  app.get('/' + encodeURIComponent(file).replace(/%20/g, '%20'), (req, res, next) => {
+    res.sendFile(path.join(siteRoot, file), err => {
+      if (err) next(err);
+    });
+  });
+}
+
+// Main public website
+app.get('/', (req, res, next) => {
+  res.sendFile(path.join(siteRoot, 'index.html'), err => {
+    if (err) next(err);
+  });
+});
 
 // Serve admin page at /admin
 app.get('/admin', (req, res) => {
@@ -515,7 +545,6 @@ app.get('/api/public/content', (req, res) => {
   );
 });
 
-
 // Independent public gallery API
 const galleryCategories = ['tourism', 'agri', 'events', 'industry'];
 
@@ -587,7 +616,6 @@ app.put('/api/admin/gallery-order', auth, (req, res) => {
   db.transaction(values => values.forEach((id, index) => update.run(index, id)))(ids.map(Number));
   res.json({ ok: true });
 });
-
 
 // Independent multimedia library: videos and infographics
 const mediaKinds = ['video', 'infographic'];
@@ -740,7 +768,6 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true });
 });
 
-
 // Public contact requests. Requests are stored separately from website content.
 db.exec(`
 CREATE TABLE IF NOT EXISTS contact_requests (
@@ -769,11 +796,13 @@ CREATE INDEX IF NOT EXISTS idx_contact_requests_status
 // a replacement for Cloudflare Turnstile/reCAPTCHA against sophisticated bots.
 const contactChallenges = new Map();
 const contactRateBuckets = new Map();
+
 function cleanExpiredBuckets(now = Date.now()) {
   for (const [key, bucket] of contactRateBuckets) {
     if (now >= bucket.resetAt) contactRateBuckets.delete(key);
   }
 }
+
 function consumeRateLimit(key, max, windowMs) {
   const now = Date.now();
   cleanExpiredBuckets(now);
@@ -785,17 +814,21 @@ function consumeRateLimit(key, max, windowMs) {
   bucket.count += 1;
   return { allowed: bucket.count <= max, retryAfter: Math.max(1, Math.ceil((bucket.resetAt - now) / 1000)) };
 }
+
 function getClientKey(req) {
   return String(req.ip || req.socket?.remoteAddress || 'unknown').slice(0, 100);
 }
+
 function asciiDigits(value) {
   return String(value || '')
     .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
     .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
 }
+
 function persianDigits(value) {
   return String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 }
+
 function makeContactReference() {
   const date = new Date().toISOString().slice(2, 10).replace(/-/g, '');
   return `CT-${date}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
