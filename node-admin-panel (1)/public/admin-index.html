@@ -1,0 +1,545 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدیریت محتوا | سامانه سرمایه‌گذاری</title><link rel="stylesheet" href="/style.css"></head><body>
+<div id="login" class="login"><form id="loginForm" class="panel"><h1>پنل مدیریت محتوا</h1><p>سامانه سرمایه‌گذاری آذربایجان‌غربی</p><label>نام کاربری<input name="username" required autocomplete="username"></label><label>رمز عبور<input name="password" type="password" required autocomplete="current-password"></label><button>ورود امن</button><p id="loginMessage" class="login-message" role="status" aria-live="polite"></p></form></div>
+<main id="app" hidden><aside class="sidebar"><div class="brand"><span class="brand-mark">◆</span><div><b>سامانه سرمایه‌گذاری</b><small>پنل مدیریت محتوا</small></div></div><button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="جمع کردن منو">☰</button><nav class="admin-nav" aria-label="بخش‌های مدیریت">
+ <button type="button" class="admin-nav-btn active" data-view="dashboardSection"><span>▦</span> داشبورد</button>
+ <button type="button" class="admin-nav-btn" data-view="contentSection"><span>✎</span> ثبت و مدیریت محتوا</button>
+ <button type="button" class="admin-nav-btn" data-view="galleryAdminPanel"><span>▧</span> مدیریت گالری تصاویر</button>
+ <button type="button" class="admin-nav-btn" data-view="mediaAdminPanel"><span>▶</span> مدیریت فیلم و اینفوگرافی</button>
+ <button type="button" class="admin-nav-btn" data-view="contactRequestsPanel"><span>✉</span> درخواست‌های تماس با مرکز <span class="cr-nav-new-badge" id="contactNavNewBadge" hidden></span></button></nav><div class="sidebar-foot">نسخه مدیریتی سامانه</div></aside><div class="workspace"><header><div><h1>مدیریت محتوا</h1><small>اخبار، فرصت‌های سرمایه‌گذاری و رسانه‌ها</small></div><button id="logout" class="secondary">خروج</button></header>
+<section id="dashboardSection" class="dashboard-section admin-view"><div class="welcome"><div><span>مرکز کنترل سامانه</span><h2>داشبورد مدیریتی</h2><p>نمای کلی محتوای ثبت‌شده در سامانه</p></div><span class="welcome-mark">✦</span></div>
+<div class="cr-new-notice" id="contactNewNotice" hidden role="status" aria-live="polite">
+  <span class="cr-new-notice-icon" aria-hidden="true">✉</span>
+  <div class="cr-new-notice-copy"><strong id="contactNewNoticeTitle">درخواست جدید از بخش تماس با مرکز</strong><p id="contactNewNoticeText">یک درخواست جدید ثبت شده است.</p></div>
+  <button type="button" id="contactNewNoticeButton">مشاهده درخواست‌ها <span aria-hidden="true">←</span></button>
+</div>
+<div class="stats stats-four"><div class="panel stat-news"><span>اخبار و محتوا</span><b id="countAll">۰</b></div><div class="panel stat-gallery"><span>تصاویر گالری</span><b id="countImages">۰</b></div><div class="panel stat-video"><span>ویدئوها</span><b id="countVideos">۰</b></div><div class="panel stat-published"><span>منتشرشده</span><b id="countPublished">۰</b></div><div class="panel stat-draft"><span>پیش‌نویس‌ها</span><b id="countDraft">۰</b></div></div><div class="panel dashboard-note"><b>دسترسی سریع</b><p>برای مدیریت هر نوع محتوا، بخش موردنظر را از منوی کناری انتخاب کنید.</p><div class="quick-actions"><button type="button" data-view-jump="contentSection">ثبت محتوا</button><button type="button" class="secondary" data-view-jump="galleryAdminPanel">گالری تصاویر</button><button type="button" class="secondary" data-view-jump="mediaAdminPanel">فیلم و اینفوگرافی</button></div></div></section>
+<section id="contentSection" class="admin-view layout"><div class="panel"><h2 id="formTitle">ثبت محتوای جدید</h2><form id="contentForm"><input type="hidden" name="id"><label>نوع محتوا<select name="type"><option value="news">خبر</option><option value="opportunity">فرصت سرمایه‌گذاری</option><option value="media">رسانه</option></select></label><label>عنوان<input name="title" required maxlength="240"></label><label>خلاصه<textarea name="summary" rows="3"></textarea></label><label>متن کامل<textarea name="body" rows="7"></textarea></label><label>نشانی تصویر<input name="image_url" placeholder="/uploads/... یا URL"></label><label>نشانی ویدئو<input name="video_url" placeholder="URL ویدئو"></label><label>بارگذاری فایل تصویر/ویدئو<input id="upload" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></label><p id="uploadResult" class="hint"></p>
+<section id="supplementaryImages" class="supplementary-images">
+  <h3>عکس‌های فرعی خبر</h3>
+  <p class="hint">عکس‌های فرعی فقط در پنجره‌ی خبر نمایش داده می‌شوند. ابتدا خبر را ذخیره کنید، سپس عکس‌های فرعی را اضافه کنید.</p>
+  <div id="supplementaryList"></div>
+  <div class="supplementary-add">
+    <label>افزودن عکس از کامپیوتر<input id="supplementaryFile" type="file" accept="image/*"></label>
+    <button type="button" id="uploadSupplementary" class="secondary">بارگذاری عکس</button>
+    <label>یا لینک مستقیم تصویر<input id="supplementaryUrl" type="url" placeholder="https://..."></label>
+    <button type="button" id="addSupplementaryUrl" class="secondary">افزودن لینک</button>
+  </div>
+  <p id="supplementaryMessage" class="hint" role="status"></p>
+</section>
+<label>وضعیت<select name="status"><option value="draft">پیش‌نویس</option><option value="published">انتشار در سایت</option></select></label><div class="actions"><button>ذخیره محتوا</button><button type="button" id="reset" class="secondary">مورد جدید</button></div><p id="message"></p></form></div>
+<div class="panel"><div class="listhead"><h2>فهرست محتوا</h2><input id="search" placeholder="جست‌وجو در عنوان…"><input id="contentDate" type="text" inputmode="numeric" placeholder="تاریخ شمسی؛ ۱۴۰۵/۰۸/۲۴" aria-label="فیلتر تاریخ شمسی"><select id="filter"><option value="">همه</option><option value="news">اخبار</option><option value="opportunity">فرصت‌ها</option><option value="media">رسانه</option></select></div><div id="items"></div><div id="contentPagination" class="pagination"></div></div></section>
+<section class="panel gallery-admin-panel" id="galleryAdminPanel" dir="rtl" hidden>
+ <div class="gallery-admin-head"><div><span class="hint">مدیریت مستقل تصاویر سایت</span><h2>مدیریت گالری تصاویر</h2><p class="hint">تصاویر این بخش جدا از اخبار و فرصت‌های سرمایه‌گذاری ذخیره می‌شوند.</p></div><span class="gallery-count" id="galleryCount">۰ تصویر</span></div>
+ <form id="galleryForm" class="gallery-admin-form">
+  <input type="hidden" id="galleryId">
+  <label>عنوان تصویر<input id="galleryTitle" maxlength="180" required placeholder="مثلاً دریاچه ارومیه"></label>
+  <label>دسته‌بندی<select id="galleryCategory" required><option value="tourism">جاذبه‌های گردشگری</option><option value="agri">کشاورزی و صنایع غذایی</option><option value="events">رویدادها و همایش‌ها</option><option value="industry">گالری صنعتی و تولیدی</option></select></label>
+  <label>توضیح کوتاه<textarea id="galleryDescription" rows="2" placeholder="توضیح اختیاری درباره تصویر"></textarea></label>
+  <label>انتخاب تصویر<input id="galleryImage" type="file" accept="image/*"></label>
+  <img id="galleryPreview" class="gallery-admin-preview" hidden alt="پیش‌نمایش تصویر">
+  <div class="actions"><button type="submit">ذخیره تصویر</button><button type="button" id="galleryClear" class="secondary">مورد جدید</button></div><p id="galleryMessage" class="hint" role="status"></p>
+ </form>
+ <h3 class="gallery-list-title">تصاویر ثبت‌شده</h3><div class="list-tools"><input id="gallerySearch" placeholder="جست‌وجو در عنوان تصویر…"><input id="galleryDate" type="text" inputmode="numeric" placeholder="تاریخ شمسی؛ ۱۴۰۵/۰۸/۲۴" aria-label="فیلتر تاریخ شمسی"></div><div id="galleryAdminList" class="gallery-admin-list"></div><div id="galleryPagination" class="pagination"></div>
+</section>
+
+<section class="panel gallery-admin-panel" id="mediaAdminPanel" dir="rtl" hidden>
+ <div class="gallery-admin-head">
+  <div><span class="hint">مدیریت مستقل محتوای چندرسانه‌ای</span><h2>مدیریت فیلم و اینفوگرافی</h2>
+  <p class="hint">فیلم‌ها و اینفوگرافی‌ها جدا از اخبار و گالری تصاویر ذخیره می‌شوند.</p></div>
+  <span class="gallery-count" id="mediaCount">۰ مورد</span>
+ </div>
+ <form id="mediaForm" class="gallery-admin-form">
+  <input type="hidden" id="mediaId">
+  <label>نوع رسانه
+   <select id="mediaKind" required>
+    <option value="video">فیلم و ویدئو</option>
+    <option value="infographic">اینفوگرافی</option>
+   </select>
+  </label>
+  <label>عنوان<input id="mediaTitle" maxlength="180" required placeholder="عنوان فیلم یا اینفوگرافی"></label>
+  <label>توضیحات<textarea id="mediaDescription" rows="3" placeholder="توضیح کوتاه و اختیاری"></textarea></label>
+  <label id="mediaFileLabel">انتخاب فایل ویدئو<input id="mediaFile" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
+  <label id="mediaThumbnailLabel">تصویر کاور ویدئو (اختیاری)<input id="mediaThumbnail" type="file" accept="image/*"></label>
+  <label>وضعیت انتشار
+   <select id="mediaStatus"><option value="published">انتشار در سایت</option><option value="draft">پیش‌نویس</option></select>
+  </label>
+  <div id="mediaPreviewWrap" hidden><span class="hint">پیش‌نمایش فایل</span><div id="mediaPreview"></div></div>
+  <div class="actions"><button type="submit">ذخیره رسانه</button><button type="button" id="mediaClear" class="secondary">مورد جدید</button></div>
+  <p id="mediaMessage" class="hint" role="status"></p>
+ </form>
+ <h3 class="gallery-list-title">رسانه‌های ثبت‌شده</h3>
+ <div class="list-tools"><input id="mediaSearch" placeholder="جست‌وجو در عنوان رسانه…"><input id="mediaDate" type="text" inputmode="numeric" placeholder="تاریخ شمسی؛ ۱۴۰۵/۰۸/۲۴" aria-label="فیلتر تاریخ شمسی"><select id="mediaFilter"><option value="">همه رسانه‌ها</option><option value="video">فیلم و ویدئو</option><option value="infographic">اینفوگرافی</option></select></div>
+ <div id="mediaAdminList" class="gallery-admin-list"></div><div id="mediaPagination" class="pagination"></div>
+</section>
+
+<section class="panel cr-panel" id="contactRequestsPanel" dir="rtl" hidden>
+  <div class="cr-head">
+    <div>
+      <span class="cr-eyebrow">مرکز ارتباط با سرمایه‌گذاران</span>
+      <h2>درخواست‌های تماس با مرکز</h2>
+      <p>مدیریت، بررسی و پیگیری درخواست‌های ثبت‌شده از وب‌سایت</p>
+    </div>
+    <button type="button" id="contactRequestsRefresh" class="cr-refresh"><span aria-hidden="true">↻</span> به‌روزرسانی</button>
+  </div>
+
+  <div class="cr-summary" id="crSummary" aria-live="polite">
+    <div class="cr-stat"><span>کل درخواست‌ها</span><strong id="crCountTotal">—</strong><small>تمام درخواست‌های ثبت‌شده</small></div>
+    <div class="cr-stat cr-stat-new"><span>درخواست‌های جدید</span><strong id="crCountNew">—</strong><small>نیازمند بررسی اولیه</small></div>
+    <div class="cr-stat cr-stat-review"><span>در حال بررسی</span><strong id="crCountReview">—</strong><small>در دست پیگیری کارشناسان</small></div>
+    <div class="cr-stat cr-stat-answered"><span>پاسخ داده‌شده</span><strong id="crCountAnswered">—</strong><small>اقدام انجام‌شده</small></div>
+    <div class="cr-stat cr-stat-closed"><span>مختومه</span><strong id="crCountClosed">—</strong><small>فرآیند خاتمه‌یافته</small></div>
+  </div>
+
+  <div class="cr-toolbar">
+    <label class="cr-search"><span>جست‌وجو</span><input id="contactRequestsSearch" type="search" placeholder="نام، شماره همراه، موضوع یا کد پیگیری…" autocomplete="off"></label>
+    <label><span>وضعیت</span><select id="contactRequestsStatusFilter"><option value="">همه وضعیت‌ها</option><option value="new">جدید</option><option value="reviewing">در حال بررسی</option><option value="answered">پاسخ داده‌شده</option><option value="closed">مختومه</option></select></label>
+    <label><span>موضوع</span><select id="contactRequestsSubjectFilter"><option value="">همه موضوع‌ها</option><option>سرمایه‌گذاری و دریافت مشاوره</option><option>پیگیری مجوز سرمایه‌گذاری</option><option>معرفی فرصت‌های سرمایه‌گذاری</option><option>موانع و مشکلات سرمایه‌گذاری</option><option>سایر موارد</option></select></label>
+    <label class="cr-page-size"><span>تعداد در هر صفحه</span><select id="contactRequestsPageSize"><option value="10" selected>۱۰ درخواست</option><option value="20">۲۰ درخواست</option><option value="50">۵۰ درخواست</option></select></label>
+  </div>
+
+  <div class="cr-list-head">
+    <div><strong>فهرست درخواست‌ها</strong><span id="contactRequestsResultCount">در حال دریافت اطلاعات…</span></div>
+    <span class="cr-list-hint">برای مشاهده متن کامل، روی نام متقاضی یا دکمه جزئیات بزنید.</span>
+  </div>
+  <div class="cr-table-wrap">
+    <table class="cr-table">
+      <thead><tr><th>نام متقاضی</th><th>موضوع درخواست</th><th>شماره همراه</th><th>تاریخ ثبت</th><th>وضعیت</th><th>جزئیات</th></tr></thead>
+      <tbody id="contactRequestsList"><tr><td colspan="6" class="cr-state-cell">برای دریافت درخواست‌ها، فهرست را به‌روزرسانی کنید.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="cr-pagination" id="contactRequestsPagination">
+    <button type="button" id="crPrev" disabled>صفحه قبل</button><div id="crPageNumbers" class="cr-page-numbers"></div><button type="button" id="crNext" disabled>صفحه بعد</button>
+    <span id="crPageInfo" class="cr-page-info"></span>
+  </div>
+  <p id="contactRequestsMessage" class="cr-message" role="status" aria-live="polite"></p>
+</section>
+
+<div class="cr-modal" id="crModal" hidden aria-hidden="true">
+  <div class="cr-modal-backdrop" data-cr-close></div>
+  <section class="cr-dialog" role="dialog" aria-modal="true" aria-labelledby="crModalTitle" tabindex="-1">
+    <header class="cr-dialog-head"><div><span class="cr-eyebrow">جزئیات درخواست دریافتی</span><h2 id="crModalTitle">درخواست متقاضی</h2><p id="crModalReference"></p></div><button type="button" class="cr-icon-close" id="crModalClose" aria-label="بستن پنجره">×</button></header>
+    <div class="cr-detail-grid" id="crDetailGrid"></div>
+    <section class="cr-message-box"><h3>متن پیام متقاضی</h3><div id="crFullMessage" class="cr-full-message"></div></section>
+    <div class="cr-edit-grid">
+      <label><span>وضعیت پیگیری</span><select id="crEditStatus"><option value="new">جدید</option><option value="reviewing">در حال بررسی</option><option value="answered">پاسخ داده‌شده</option><option value="closed">مختومه</option></select></label>
+      <label class="cr-note-label"><span>یادداشت داخلی کارشناسان</span><textarea id="crInternalNote" rows="3" maxlength="2000" placeholder="یادداشت داخلی برای ثبت اقدامات و پیگیری‌های انجام‌شده…"></textarea></label>
+    </div>
+    <p id="crModalFeedback" class="cr-modal-feedback" role="status" aria-live="polite"></p>
+    <footer class="cr-dialog-actions"><a id="crCallApplicant" class="cr-call-link" href="#">تماس با متقاضی</a><button type="button" class="cr-cancel" id="crModalCancel">بستن</button><button type="button" class="cr-save" id="crSaveChanges">ذخیره تغییرات</button></footer>
+  </section>
+</div>
+
+<style id="contact-admin-styles">
+.cr-panel{max-width:1500px;margin:0 auto;padding:clamp(16px,2vw,26px);border:1px solid #e5ebf2;border-radius:18px;background:#f8fafc;box-shadow:0 8px 30px rgba(24,53,83,.05)}
+.cr-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.cr-eyebrow{display:inline-block;color:#66819b;font-size:11px;font-weight:700;letter-spacing:.1px}.cr-head h2{margin:5px 0 7px;color:#183f67;font-size:22px}.cr-head p{margin:0;color:#73859a;font-size:12px;line-height:1.9}.cr-refresh{border:1px solid #d6e2ed!important;background:#fff!important;color:#1d527e!important;border-radius:10px!important;padding:10px 16px!important;font:700 12px Tahoma,Arial,sans-serif!important;cursor:pointer;white-space:nowrap}.cr-refresh span{font-size:18px;vertical-align:-1px;margin-left:5px}.cr-refresh:disabled{opacity:.55;cursor:wait}
+.cr-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.cr-stat{min-width:0;background:#fff;border:1px solid #e4ebf2;border-radius:13px;padding:15px 16px;box-shadow:0 3px 12px rgba(30,57,83,.035);display:flex;flex-direction:column;gap:6px}.cr-stat span{font-size:11px;color:#647b91}.cr-stat strong{font-size:25px;line-height:1.2;color:#173f67;font-weight:800;font-variant-numeric:tabular-nums}.cr-stat small{font-size:10px;color:#93a2b1}.cr-stat-new{border-top:3px solid #e5a53b}.cr-stat-review{border-top:3px solid #5c91cf}.cr-stat-answered{border-top:3px solid #48a887}.cr-stat-closed{border-top:3px solid #9aa7b4}
+.cr-toolbar{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(150px,.8fr) minmax(190px,1fr) minmax(135px,.7fr);gap:11px;align-items:end;background:#fff;border:1px solid #e5ebf2;border-radius:13px;padding:14px;margin-bottom:18px}.cr-toolbar label,.cr-edit-grid label{display:grid;gap:7px;min-width:0}.cr-toolbar label>span,.cr-edit-grid label>span{font-size:11px;color:#5f7489;font-weight:700}.cr-toolbar input,.cr-toolbar select,.cr-edit-grid select,.cr-edit-grid textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #dbe4ed;border-radius:9px;padding:11px 12px;background:#fbfdff;color:#213f5b;font:12px Tahoma,Arial,sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}.cr-toolbar input:focus,.cr-toolbar select:focus,.cr-edit-grid select:focus,.cr-edit-grid textarea:focus{border-color:#6e9dc5;box-shadow:0 0 0 3px rgba(65,127,178,.1)}
+.cr-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px}.cr-list-head>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cr-list-head strong{font-size:14px;color:#183f67}.cr-list-head span{font-size:10px;color:#8393a4}.cr-table-wrap{background:#fff;border:1px solid #e4ebf2;border-radius:13px;overflow:auto}.cr-table{width:100%;border-collapse:separate;border-spacing:0;min-width:800px;text-align:right}.cr-table th{background:#f3f7fb;color:#607991;font-size:10px;font-weight:800;padding:13px 14px;border-bottom:1px solid #e6edf4;white-space:nowrap}.cr-table td{padding:13px 14px;border-bottom:1px solid #eff3f7;color:#36516b;font-size:11px;vertical-align:middle}.cr-table tbody tr:last-child td{border-bottom:0}.cr-table tbody tr:hover{background:#f9fbfd}.cr-applicant{border:0;background:transparent;padding:0;text-align:right;color:#174f7e;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}.cr-applicant:hover{text-decoration:underline}.cr-ref{display:block;margin-top:5px;font-size:9px;color:#94a2b0;direction:ltr;text-align:right}.cr-subject{max-width:300px;line-height:1.9;color:#38546e}.cr-phone{direction:ltr;display:inline-block;color:#2c648f;text-decoration:none;font-variant-numeric:tabular-nums}.cr-date{white-space:nowrap;color:#708397}.cr-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:700;white-space:nowrap}.cr-badge-new{background:#fff4df;color:#96600d}.cr-badge-reviewing{background:#eaf3ff;color:#28619b}.cr-badge-answered{background:#e7f7f0;color:#287856}.cr-badge-closed{background:#edf0f3;color:#637181}.cr-view-btn{border:1px solid #dbe6ef!important;border-radius:8px!important;background:#fff!important;color:#28618e!important;padding:7px 11px!important;font:700 10px Tahoma,Arial,sans-serif!important;cursor:pointer;white-space:nowrap}.cr-view-btn:hover{background:#f1f7fc!important;border-color:#aac5db!important}.cr-state-cell{text-align:center!important;padding:38px 12px!important;color:#8392a2!important;font-size:12px!important}
+.cr-pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:17px 0 5px}.cr-pagination>button,.cr-page-number{border:1px solid #dce5ed;background:#fff;color:#496780;border-radius:8px;min-width:36px;height:34px;padding:0 11px;font:700 10px Tahoma,Arial,sans-serif;cursor:pointer}.cr-pagination>button:disabled{opacity:.4;cursor:not-allowed}.cr-page-numbers{display:flex;align-items:center;gap:5px}.cr-page-number.active{background:#1e527d;color:#fff;border-color:#1e527d}.cr-page-gap{color:#92a0ad;font-size:12px;padding:0 2px}.cr-page-info{color:#8191a1;font-size:10px;margin-right:8px}.cr-message{min-height:18px;margin:8px 2px 0;color:#73869a;font-size:11px}.cr-message.error{color:#b04444}
+.cr-modal[hidden]{display:none!important}.cr-modal{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}.cr-modal-backdrop{position:absolute;inset:0;background:rgba(12,31,50,.58);backdrop-filter:blur(3px)}.cr-dialog{position:relative;z-index:1;width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.22);outline:none}.cr-dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-bottom:15px;border-bottom:1px solid #edf1f5}.cr-dialog-head h2{font-size:19px;color:#183f67;margin:5px 0}.cr-dialog-head p{margin:0;color:#8392a0;font-size:10px;direction:ltr;text-align:right}.cr-icon-close{border:0;background:#f0f4f8;color:#5d7082;border-radius:9px;width:34px;height:34px;font-size:23px;line-height:1;cursor:pointer}.cr-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:17px 0}.cr-detail-item{background:#f7f9fb;border:1px solid #edf1f5;border-radius:10px;padding:10px 12px;min-width:0}.cr-detail-item span{display:block;font-size:10px;color:#8292a0;margin-bottom:5px}.cr-detail-item strong,.cr-detail-item a{font-size:12px;color:#294b68;overflow-wrap:anywhere;text-decoration:none}.cr-message-box{margin:0 0 16px}.cr-message-box h3{font-size:12px;color:#294e70;margin:0 0 8px}.cr-full-message{background:#f8fafc;border:1px solid #e8eef4;border-radius:11px;padding:15px;min-height:78px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.1;font-size:12px;color:#2e465d}.cr-edit-grid{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(260px,1.5fr);gap:12px}.cr-edit-grid textarea{resize:vertical;min-height:82px;line-height:1.9}.cr-modal-feedback{min-height:17px;margin:9px 0;color:#6f879b;font-size:10px}.cr-modal-feedback.error{color:#b04444}.cr-dialog-actions{display:flex;align-items:center;gap:9px;border-top:1px solid #edf1f5;padding-top:14px}.cr-dialog-actions button,.cr-call-link{border-radius:9px;padding:10px 15px;font:700 11px Tahoma,Arial,sans-serif;text-decoration:none;cursor:pointer}.cr-call-link{margin-left:auto;background:#eef6fc;color:#245b87}.cr-cancel{border:1px solid #dbe4ec;background:#fff;color:#61778a}.cr-save{border:1px solid #1d527d;background:#1d527d;color:#fff}.cr-save:disabled{opacity:.55;cursor:wait}
+@media(max-width:1000px){.cr-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.cr-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cr-panel{padding:13px;border-radius:13px}.cr-head{align-items:stretch;flex-direction:column}.cr-refresh{align-self:flex-start}.cr-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cr-stat{padding:12px}.cr-stat strong{font-size:21px}.cr-toolbar{grid-template-columns:1fr;padding:11px}.cr-list-head{align-items:flex-start;flex-direction:column}.cr-list-hint{line-height:1.8}.cr-pagination{gap:5px}.cr-page-info{width:100%;text-align:center;margin:5px 0 0}.cr-modal{padding:9px}.cr-dialog{padding:15px;border-radius:14px;max-height:94vh}.cr-detail-grid{grid-template-columns:1fr 1fr;gap:8px}.cr-detail-item{padding:9px}.cr-edit-grid{grid-template-columns:1fr}.cr-dialog-actions{flex-wrap:wrap}.cr-call-link{margin-left:auto}.cr-dialog-actions button{flex:1}}
+
+/* Use the same inherited typeface as the rest of the admin panel (e.g. Gallery Management). */
+.cr-panel,
+.cr-panel *,
+.cr-modal,
+.cr-modal * {
+  font-family: inherit !important;
+}
+
+
+
+/* Contact request details modal: improve Persian typography and contrast while
+   retaining the admin panel's inherited font family and navy/gold identity. */
+.cr-modal .cr-dialog {
+  font-family: inherit !important;
+  color: #203b56 !important;
+}
+.cr-modal .cr-dialog-head {
+  background: #12385f !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 17px 20px !important;
+  margin: 0 0 15px !important;
+}
+.cr-modal .cr-dialog-head .cr-eyebrow {
+  color: #d8e6f2 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.8 !important;
+}
+.cr-modal .cr-dialog-head h2 {
+  color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  line-height: 1.8 !important;
+  margin: 4px 0 5px !important;
+}
+.cr-modal .cr-dialog-head p {
+  color: #d5e3ef !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.8 !important;
+}
+.cr-modal .cr-icon-close {
+  flex: 0 0 36px;
+  background: #f5f8fb !important;
+  color: #173e63 !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+  font-family: inherit !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+}
+.cr-modal .cr-detail-item {
+  background: #f5f8fc !important;
+  border-color: #dfe8f1 !important;
+  padding: 12px 14px !important;
+}
+.cr-modal .cr-detail-item span {
+  color: #536d86 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.8 !important;
+}
+.cr-modal .cr-detail-item strong,
+.cr-modal .cr-detail-item a {
+  color: #183f67 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.9 !important;
+}
+.cr-modal .cr-message-box h3 {
+  color: #173f67 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.9 !important;
+}
+.cr-modal .cr-full-message {
+  background: #f7f9fc !important;
+  border-color: #dce6f0 !important;
+  color: #243d57 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 2.15 !important;
+}
+.cr-modal .cr-edit-grid label > span {
+  color: #294d6d !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.9 !important;
+}
+.cr-modal .cr-edit-grid select,
+.cr-modal .cr-edit-grid textarea {
+  color: #203f5c !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.9 !important;
+}
+.cr-modal .cr-edit-grid textarea::placeholder {
+  color: #788da2 !important;
+  opacity: 1 !important;
+}
+.cr-modal .cr-modal-feedback {
+  color: #49657f !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.9 !important;
+}
+.cr-modal .cr-modal-feedback.error {
+  color: #a52f35 !important;
+}
+.cr-modal .cr-dialog-actions button,
+.cr-modal .cr-call-link {
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.8 !important;
+}
+.cr-modal .cr-call-link {
+  background: #eaf3fb !important;
+  color: #174d79 !important;
+  border: 1px solid #d8e7f4 !important;
+}
+.cr-modal .cr-cancel {
+  color: #425d77 !important;
+  background: #ffffff !important;
+  border-color: #d4e0eb !important;
+}
+.cr-modal .cr-save {
+  color: #ffffff !important;
+  background: #174b75 !important;
+  border-color: #174b75 !important;
+}
+.cr-modal .cr-dialog-actions button:focus-visible,
+.cr-modal .cr-call-link:focus-visible,
+.cr-modal .cr-icon-close:focus-visible {
+  outline: 3px solid rgba(49, 119, 174, .35) !important;
+  outline-offset: 2px !important;
+}
+@media (max-width:620px) {
+  .cr-modal .cr-dialog-head { padding: 14px 15px !important; }
+  .cr-modal .cr-dialog-head h2 { font-size: 19px !important; }
+  .cr-modal .cr-detail-item span { font-size: 11px !important; }
+  .cr-modal .cr-detail-item strong,
+  .cr-modal .cr-detail-item a { font-size: 13px !important; }
+}
+
+/* Compact, understated new-request indicator in the admin navigation. */
+button.admin-nav-btn .cr-nav-new-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  min-width: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 2px 6px !important;
+  border: 1px solid rgba(224, 183, 99, .34);
+  border-radius: 6px;
+  background: rgba(224, 183, 99, .12);
+  color: #e6c477;
+  font-family: inherit;
+  font-size: 8px !important;
+  font-weight: 700;
+  line-height: 1.25 !important;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+}
+button.admin-nav-btn .cr-nav-new-badge[hidden] {
+  display: none !important;
+}
+.cr-new-notice {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid #ecd7a9;
+  border-right: 4px solid #d5a545;
+  border-radius: 12px;
+  background: linear-gradient(100deg,#fffaf0 0%,#fff 100%);
+  color: #29465f;
+  box-shadow: 0 4px 14px rgba(27,55,82,.045);
+}
+.cr-new-notice[hidden] { display: none !important; }
+.cr-new-notice-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #f6e9ca;
+  color: #8b641e;
+  font-size: 19px;
+}
+.cr-new-notice-copy { flex: 1 1 auto; min-width: 0; }
+.cr-new-notice-copy strong { display: block; color: #173f67; font-size: 13px; font-weight: 800; line-height: 1.8; }
+.cr-new-notice-copy p { margin: 2px 0 0; color: #6d7f90; font-size: 11px; line-height: 1.8; }
+#contactNewNoticeButton {
+  flex: 0 0 auto;
+  border: 1px solid #d9b66d;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #805916;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#contactNewNoticeButton:hover { background: #fff5df; }
+#contactNewNoticeButton span { margin-right: 5px; }
+@media(max-width:620px) {
+  .cr-new-notice { align-items: flex-start; flex-wrap: wrap; }
+  .cr-new-notice-copy { flex-basis: calc(100% - 55px); }
+  #contactNewNoticeButton { margin-right: 51px; }
+}
+
+</style>
+
+</div></main><script src="/admin.js"></script>
+
+<script id="contact-requests-admin-client">
+(function(){
+ const $=id=>document.getElementById(id);
+ const tbody=$('contactRequestsList'); if(!tbody)return;
+ const search=$('contactRequestsSearch'),statusFilter=$('contactRequestsStatusFilter'),subjectFilter=$('contactRequestsSubjectFilter'),pageSize=$('contactRequestsPageSize');
+ const refresh=$('contactRequestsRefresh'),message=$('contactRequestsMessage'),modal=$('crModal'),dialog=modal.querySelector('.cr-dialog');
+ const labels={new:'جدید',reviewing:'در حال بررسی',answered:'پاسخ داده‌شده',closed:'مختومه'};
+ let page=1,totalPages=1,currentRequest=null,loading=false,allRequests=[],searchTimerId=null;
+ const faNum=n=>Number(n||0).toLocaleString('fa-IR');
+ const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text??'');return node;};
+ function setMessage(text,error=false){message.textContent=text||'';message.classList.toggle('error',!!error);}
+ function formatDate(value){if(!value)return'—';const d=new Date(String(value).replace(' ','T')+'Z');return Number.isNaN(d.getTime())?value:d.toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'});}
+ async function api(url,options={}){const response=await fetch(url,{...options,headers:{'Accept':'application/json','Content-Type':'application/json',...(options.headers||{})},credentials:'same-origin'});const data=await response.json().catch(()=>({}));if(!response.ok){if(response.status===401)throw new Error('نشست شما پایان یافته است؛ لطفاً دوباره وارد پنل شوید.');throw new Error(data.error||data.message||'انجام عملیات با خطا مواجه شد.');}return data;}
+ function statusBadge(value){return el('span',`cr-badge cr-badge-${value}`,labels[value]||value||'—');}
+ function updateSummary(items){const counts={total:items.length,new:0,reviewing:0,answered:0,closed:0};items.forEach(item=>{if(Object.prototype.hasOwnProperty.call(counts,item.status))counts[item.status]++;});$('crCountTotal').textContent=faNum(counts.total);$('crCountNew').textContent=faNum(counts.new);$('crCountReview').textContent=faNum(counts.reviewing);$('crCountAnswered').textContent=faNum(counts.answered);$('crCountClosed').textContent=faNum(counts.closed);}
+ function openDetails(item){currentRequest=item;$('crModalTitle').textContent=item.full_name||'درخواست متقاضی';$('crModalReference').textContent=`کد پیگیری: ${item.reference||'—'}`;$('crFullMessage').textContent=item.message||'متنی ثبت نشده است.';$('crEditStatus').value=item.status||'new';$('crInternalNote').value=item.internal_note||'';$('crModalFeedback').textContent='';$('crModalFeedback').classList.remove('error');
+  const grid=$('crDetailGrid');grid.replaceChildren();
+  const detail=(label,value,href)=>{const box=el('div','cr-detail-item');box.append(el('span','',label));if(href){const a=el('a','',value||'—');a.href=href;box.append(a);}else box.append(el('strong','',value||'—'));grid.append(box);};
+  detail('شماره همراه',item.mobile||'—',item.mobile?`tel:${item.mobile}`:null);detail('شرکت یا مجموعه',item.organization||'—');detail('موضوع درخواست',item.subject||'—');detail('تاریخ ثبت',formatDate(item.created_at));
+  const call=$('crCallApplicant');if(item.mobile){call.href=`tel:${item.mobile}`;call.style.display='inline-flex';}else{call.removeAttribute('href');call.style.display='none';}
+  modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';dialog.focus();
+ }
+ function closeDetails(){modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.style.overflow='';currentRequest=null;}
+ function renderRows(items){tbody.replaceChildren();if(!items.length){const tr=el('tr');const td=el('td','cr-state-cell','درخواستی با این مشخصات پیدا نشد.');td.colSpan=6;tr.append(td);tbody.append(tr);return;}
+  items.forEach(item=>{const tr=el('tr');const nameCell=el('td');const name=el('button','cr-applicant',item.full_name||'بدون نام');name.type='button';name.addEventListener('click',()=>openDetails(item));nameCell.append(name,el('span','cr-ref',item.reference||''));
+   const subject=el('td');subject.append(el('div','cr-subject',item.subject||'—'));
+   const phone=el('td');if(item.mobile){const a=el('a','cr-phone',item.mobile);a.href=`tel:${item.mobile}`;phone.append(a);}else phone.textContent='—';
+   const date=el('td','cr-date',formatDate(item.created_at));const state=el('td');state.append(statusBadge(item.status));const action=el('td');const view=el('button','cr-view-btn','مشاهده جزئیات');view.type='button';view.addEventListener('click',()=>openDetails(item));action.append(view);tr.append(nameCell,subject,phone,date,state,action);tbody.append(tr);
+  });
+ }
+ function renderPagination(){const wrap=$('crPageNumbers');wrap.replaceChildren();$('crPrev').disabled=page<=1;$('crNext').disabled=page>=totalPages;
+  const addPage=n=>{const b=el('button',`cr-page-number${n===page?' active':''}`,faNum(n));b.type='button';b.setAttribute('aria-label',`صفحه ${n}`);if(n===page)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{page=n;applyFilters();});wrap.append(b);};
+  let start=Math.max(1,page-2),end=Math.min(totalPages,start+4);start=Math.max(1,end-4);if(start>1){addPage(1);if(start>2)wrap.append(el('span','cr-page-gap','…'));}for(let n=start;n<=end;n++)addPage(n);if(end<totalPages){if(end<totalPages-1)wrap.append(el('span','cr-page-gap','…'));addPage(totalPages);}
+  $('crPageInfo').textContent=`صفحه ${faNum(page)} از ${faNum(totalPages)}`;
+ }
+ function applyFilters(){
+  const q=(search.value||'').trim().toLocaleLowerCase('fa-IR');
+  const selectedStatus=statusFilter.value,selectedSubject=subjectFilter.value;
+  const filtered=allRequests.filter(item=>{
+   if(selectedStatus&&item.status!==selectedStatus)return false;
+   if(selectedSubject&&item.subject!==selectedSubject)return false;
+   if(!q)return true;
+   const haystack=[item.full_name,item.mobile,item.organization,item.subject,item.reference,item.message].join(' ').toLocaleLowerCase('fa-IR');
+   return haystack.includes(q);
+  });
+  const size=[10,20,50].includes(Number(pageSize.value))?Number(pageSize.value):10;
+  totalPages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(Math.max(1,page),totalPages);
+  const from=filtered.length?(page-1)*size:0,to=Math.min(from+size,filtered.length);
+  renderRows(filtered.slice(from,to));renderPagination();updateSummary(allRequests);
+  $('contactRequestsResultCount').textContent=filtered.length?`${faNum(from+1)} تا ${faNum(to)} از ${faNum(filtered.length)} درخواست`:'هیچ درخواستی ثبت نشده است.';
+  setMessage(filtered.length?`${faNum(filtered.length)} درخواست مطابق فیلترهای انتخاب‌شده وجود دارد.`:'فهرست درخواست‌ها خالی است.');
+ }
+ async function load(){if(loading)return;loading=true;refresh.disabled=true;setMessage('');const tr=el('tr');const td=el('td','cr-state-cell','در حال دریافت درخواست‌ها…');td.colSpan=6;tr.append(td);tbody.replaceChildren(tr);
+  try{
+   // سازگار با API فعلی سرور: این مسیر آرایه‌ای از درخواست‌ها برمی‌گرداند.
+   const data=await api('/api/admin/contact-requests');
+   if(!Array.isArray(data))throw new Error('ساختار پاسخ سرور با نسخه فعلی پنل سازگار نیست.');
+   allRequests=data;page=1;applyFilters();
+  }catch(error){allRequests=[];tbody.replaceChildren();const tr=el('tr'),td=el('td','cr-state-cell',error.message);td.colSpan=6;tr.append(td);tbody.append(tr);updateSummary([]);setMessage(error.message,true);}
+  finally{loading=false;refresh.disabled=false;}
+ }
+ async function saveChanges(){if(!currentRequest)return;const button=$('crSaveChanges'),feedback=$('crModalFeedback');button.disabled=true;feedback.textContent='در حال ذخیره تغییرات…';feedback.classList.remove('error');
+  try{await api(`/api/admin/contact-requests/${encodeURIComponent(currentRequest.id)}`,{method:'PATCH',body:JSON.stringify({status:$('crEditStatus').value,internal_note:$('crInternalNote').value})});closeDetails();await load();setMessage('تغییرات درخواست با موفقیت ذخیره شد.');}
+  catch(error){feedback.textContent=error.message;feedback.classList.add('error');}
+  finally{button.disabled=false;}
+ }
+ window.loadContactRequests=()=>{page=1;load();};
+ refresh.addEventListener('click',()=>load());$('crPrev').addEventListener('click',()=>{if(page>1){page--;applyFilters();}});$('crNext').addEventListener('click',()=>{if(page<totalPages){page++;applyFilters();}});
+ search.addEventListener('input',()=>{clearTimeout(searchTimerId);searchTimerId=setTimeout(()=>{page=1;applyFilters();},250);});
+ [statusFilter,subjectFilter,pageSize].forEach(control=>control.addEventListener('change',()=>{page=1;applyFilters();}));
+ $('crModalClose').addEventListener('click',closeDetails);$('crModalCancel').addEventListener('click',closeDetails);$('crSaveChanges').addEventListener('click',saveChanges);
+ modal.addEventListener('click',event=>{if(event.target.hasAttribute('data-cr-close'))closeDetails();});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeDetails();});
+})();
+</script>
+
+<script>
+(function(){
+ const buttons=[...document.querySelectorAll('.admin-nav-btn')];
+ const views=['dashboardSection','contentSection','galleryAdminPanel','mediaAdminPanel','contactRequestsPanel'].map(id=>document.getElementById(id));
+ function openView(target){buttons.forEach(item=>{const active=item.dataset.view===target;item.classList.toggle('active',active);item.setAttribute('aria-current',active?'page':'false');});views.forEach(view=>{if(view)view.hidden=view.id!==target;});window.scrollTo({top:0,behavior:'smooth'});if(target==='contactRequestsPanel'&&window.loadContactRequests)window.loadContactRequests();}
+ buttons.forEach(btn=>btn.addEventListener('click',()=>openView(btn.dataset.view)));
+ document.querySelectorAll('[data-view-jump]').forEach(btn=>btn.addEventListener('click',()=>openView(btn.dataset.viewJump)));
+ document.getElementById('sidebarToggle').addEventListener('click',()=>document.getElementById('app').classList.toggle('sidebar-collapsed'));
+ openView('dashboardSection');
+})();</script>
+<script id="contact-request-new-notification">
+(function () {
+  const app = document.getElementById('app');
+  const badge = document.getElementById('contactNavNewBadge');
+  const notice = document.getElementById('contactNewNotice');
+  const noticeText = document.getElementById('contactNewNoticeText');
+  const noticeTitle = document.getElementById('contactNewNoticeTitle');
+  const noticeButton = document.getElementById('contactNewNoticeButton');
+  const navButton = document.querySelector('.admin-nav-btn[data-view="contactRequestsPanel"]');
+  if (!app || !badge || !notice || !noticeText || !noticeButton || !navButton) return;
+
+  const faNumber = value => Number(value || 0).toLocaleString('fa-IR');
+  let started = false;
+  let pollingTimer = null;
+  let requestInFlight = false;
+
+  function updateNotification(count) {
+    const total = Math.max(0, Number(count) || 0);
+    if (total > 0) {
+      badge.textContent = `${faNumber(total)} جدید`;
+      badge.hidden = false;
+      notice.hidden = false;
+      noticeTitle.textContent = total === 1
+        ? 'یک پیام جدید از بخش تماس با مرکز دارید'
+        : `${faNumber(total)} پیام جدید از بخش تماس با مرکز دارید`;
+      noticeText.textContent = total === 1
+        ? 'یک درخواست تازه ثبت شده و هنوز بررسی اولیه نشده است.'
+        : `${faNumber(total)} درخواست تازه ثبت شده و هنوز بررسی اولیه نشده‌اند.`;
+      navButton.setAttribute('aria-label', `درخواست‌های تماس با مرکز؛ ${faNumber(total)} درخواست جدید`);
+    } else {
+      badge.hidden = true;
+      notice.hidden = true;
+      navButton.setAttribute('aria-label', 'درخواست‌های تماس با مرکز');
+    }
+  }
+
+  async function refreshNewRequests() {
+    if (app.hidden || requestInFlight) return;
+    requestInFlight = true;
+    try {
+      const response = await fetch('/api/admin/contact-requests', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) return;
+      const rows = await response.json();
+      if (!Array.isArray(rows)) return;
+      const newCount = rows.reduce((total, item) => total + (item && item.status === 'new' ? 1 : 0), 0);
+      updateNotification(newCount);
+    } catch (_) {
+      // Notification is supplemental; keep the rest of the admin panel usable.
+    } finally {
+      requestInFlight = false;
+    }
+  }
+
+  function startAfterLogin() {
+    if (app.hidden || started) return;
+    started = true;
+    refreshNewRequests();
+    pollingTimer = window.setInterval(refreshNewRequests, 45000);
+  }
+
+  noticeButton.addEventListener('click', () => navButton.click());
+  const observer = new MutationObserver(startAfterLogin);
+  observer.observe(app, { attributes: true, attributeFilter: ['hidden'] });
+  startAfterLogin();
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshNewRequests();
+  });
+  const saveButton = document.getElementById('crSaveChanges');
+  if (saveButton) saveButton.addEventListener('click', () => window.setTimeout(refreshNewRequests, 1200));
+  window.addEventListener('beforeunload', () => {
+    if (pollingTimer) window.clearInterval(pollingTimer);
+    observer.disconnect();
+  });
+})();
+</script>
+
+</body></html>

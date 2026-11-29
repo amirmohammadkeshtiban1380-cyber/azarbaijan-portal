@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شناخت استان آذربایجان غربی | معرفی آماری و ظرفیت‌های شهرستان‌ها</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#10243a;--blue:#174b70;--teal:#168b87;--gold:#d7a94b;--ink:#17283b;--muted:#64748b;--bg:#f3f6fa;--line:#e1e8ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.9}
+.hero{color:white;background:radial-gradient(circle at 15% 10%,#246a83 0,transparent 34%),linear-gradient(125deg,#0c1d31,#164b68 70%,#137b7a);padding:54px max(5vw,20px) 46px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-70px;bottom:-180px;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+.wrap{max-width:1220px;margin:auto}.eyebrow{color:#f3cf7c;font-weight:800;letter-spacing:.3px}.hero h1{font-size:clamp(27px,4vw,46px);line-height:1.4;margin:8px 0 12px;font-weight:900}.hero p{max-width:760px;color:#e2edf5;margin:0}.hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #ffffff38;background:#ffffff12;border-radius:50px;padding:5px 14px;font-size:13px}
+main{max-width:1220px;margin:auto;padding:30px 20px 70px}.section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:17px}.section h2{margin:0;font-size:clamp(21px,2.5vw,30px);color:var(--navy);font-weight:900}.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-5px}.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 9px 28px #183b5510;position:relative;overflow:hidden}.stat:before{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:var(--teal)}.stat:nth-child(2):before{background:var(--gold)}.stat:nth-child(3):before{background:#4777c7}.stat:nth-child(4):before{background:#9b70bd}.stat-label{font-size:13px;color:var(--muted);font-weight:700}.stat-num{font-size:clamp(25px,3vw,36px);font-weight:900;color:var(--navy);line-height:1.4;margin:6px 0}.stat-note{font-size:12px;color:#7b8998}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #183b5508}.panel h3{margin:0 0 12px;color:var(--navy);font-size:18px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:#edf5f7;color:#176b70;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:700}
+.bars{display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:110px 1fr 45px;gap:10px;align-items:center;font-size:13px}.bar{height:11px;background:#edf1f5;border-radius:99px;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#167f85,#67b6a7);border-radius:99px}
+.ringwrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.ring{width:145px;height:145px;border-radius:50%;background:conic-gradient(#168b87 0 38%,#d7a94b 38% 62%,#5579b7 62% 82%,#b4c4d4 82%);display:grid;place-items:center;flex-shrink:0}.ring:after{content:"ظرفیت‌های\\A متنوع";white-space:pre;text-align:center;display:grid;place-items:center;width:91px;height:91px;background:white;border-radius:50%;font-weight:800;color:var(--navy);font-size:14px;line-height:1.5}.legend{display:grid;gap:8px;font-size:13px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-left:8px;background:var(--c)}
+.callout{background:linear-gradient(100deg,#eaf5f4,#f4f8fb);border:1px solid #d8e9e7;border-radius:16px;padding:15px 18px;color:#365569;font-size:13px;margin-top:16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}.controls input,.controls select{font:inherit;border:1px solid #d6e0e8;background:#fff;border-radius:12px;padding:10px 14px;color:var(--ink);min-width:190px;outline-color:var(--teal)}.county-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.county{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #183b5508;transition:.2s;display:flex;flex-direction:column}.county:hover{transform:translateY(-4px);box-shadow:0 15px 32px #183b5518}.photo{height:145px;background:linear-gradient(135deg,#d9e8e8,#b8cbd8);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .photo-label{position:absolute;bottom:9px;right:10px;color:white;background:#10243ac9;border-radius:8px;padding:3px 9px;font-size:11px}.county-body{padding:15px;display:flex;flex-direction:column;flex:1}.county h3{font-size:18px;margin:0;color:var(--navy)}.county .tagline{font-size:12px;color:var(--teal);font-weight:800;margin:2px 0 8px}.county p{font-size:13px;color:#526477;margin:0 0 12px;line-height:1.9}.capacity{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.capacity span{font-size:11px;background:#f0f4f7;border-radius:7px;padding:3px 8px;color:#506477}.county-no{position:absolute;top:10px;left:10px;background:#ffffffdf;color:#18334a;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:900}
+.footer{margin-top:30px;color:#718096;font-size:12px;text-align:center}
+@media(max-width:1000px){.county-grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){main{padding:22px 14px 45px}.hero{padding:36px 20px}.grid2{grid-template-columns:1fr}.county-grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.stat{padding:16px}.bar-row{grid-template-columns:85px 1fr 35px;gap:7px}}
+@media(max-width:480px){.county-grid{grid-template-columns:1fr}.photo{height:185px}.stats{gap:9px}.stat-num{font-size:26px}.controls input,.controls select{width:100%}.ringwrap{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">داشبورد شناخت ظرفیت‌های استانی</div>
+<h1>آذربایجان غربی؛ دروازه پیوند بازارها و تمدن‌ها</h1>
+<p>نمایی داده‌محور از گستره جغرافیایی، سرمایه‌های انسانی، ظرفیت‌های اقتصادی و تنوع فرهنگی استان؛ همراه با معرفی شهرستان‌ها و مزیت‌های شاخص هر منطقه.</p>
+<div class="hero-pills"><span class="pill">شمال‌غرب ایران</span><span class="pill">هم‌مرز با ترکیه و عراق و جمهوری آذربایجان (نخجوان)</span><span class="pill">ظرفیت‌های کشاورزی، تجارت، صنعت و گردشگری</span></div>
+</div></header>
+<main>
+<section class="section">
+<div class="section-head"><div><h2>نمای کلی استان در یک نگاه</h2><p class="sub">شاخص‌های پایه برای معرفی سریع استان</p></div></div>
+<div class="stats">
+<div class="stat"><div class="stat-label">تعداد شهرستان‌ها</div><div class="stat-num">۲۰</div><div class="stat-note">بر اساس تقسیمات کشوری درج‌شده در این طرح</div></div>
+<div class="stat"><div class="stat-label">جمعیت سرشماری ۱۳۹۵</div><div class="stat-num">۳٬۲۶۵٬۲۱۹</div><div class="stat-note">نفر · سرشماری عمومی نفوس و مسکن ۱۳۹۵</div></div>
+<div class="stat"><div class="stat-label">مساحت استان</div><div class="stat-num">۳۷٬۰۵۹</div><div class="stat-note">کیلومتر مربع · رقم مرجع رایج</div></div>
+<div class="stat"><div class="stat-label">کشورهای همسایه</div><div class="stat-num">۳</div><div class="stat-note">ترکیه، عراق و جمهوری آذربایجان از طریق نخجوان</div></div>
+</div>
+</section>
+<section class="section grid2">
+<div class="panel"><h3>نقشه ظرفیت‌های راهبردی</h3><p class="sub">نمای مفهومی از حوزه‌های پیشران استان؛ سهم‌ها درصد آماری نیستند.</p>
+<div class="ringwrap"><div class="ring"></div><div class="legend"><div><span style="--c:#168b87">کشاورزی و صنایع غذایی</span></div><div><span style="--c:#d7a94b">تجارت مرزی و لجستیک</span></div><div><span style="--c:#5579b7">صنعت و معدن</span></div><div><span style="--c:#b4c4d4">گردشگری و میراث</span></div></div></div>
+<div class="callout">این نمودار صرفاً اینفوگرافیک دسته‌بندی ظرفیت‌هاست و سهم اقتصادی یا درصد تولید استان را نشان نمی‌دهد.</div></div>
+<div class="panel"><h3>مزیت‌های پیشران استان</h3><p class="sub">حوزه‌های مهم برای معرفی فرصت‌ها و ظرفیت‌های منطقه‌ای</p>
+<div class="bars">
+<div class="bar-row"><span>کشاورزی</span><div class="bar"><span style="width:88%"></span></div><b>بالا</b></div>
+<div class="bar-row"><span>تجارت مرزی</span><div class="bar"><span style="width:82%"></span></div><b>بالا</b></div>
+<div class="bar-row"><span>گردشگری</span><div class="bar"><span style="width:74%"></span></div><b>متنوع</b></div>
+<div class="bar-row"><span>صنعت و معدن</span><div class="bar"><span style="width:68%"></span></div><b>متنوع</b></div>
+</div><div class="callout">نوارها نمایش گرافیکی و کیفی‌اند، نه رتبه‌بندی یا داده اندازه‌گیری‌شده.</div></div>
+</section>
+<section class="section">
+<div class="section-head"><div><h2>۲۰ شهرستان؛ ظرفیت‌ها و هویت‌های محلی</h2><p class="sub">برای جست‌وجوی سریع نام شهرستان یا فیلتر بر اساس حوزه ظرفیت استفاده کنید.</p></div></div>
+<div class="controls"><input id="search" type="search" placeholder="جست‌وجوی شهرستان یا ظرفیت…"><select id="filter"><option value="">همه حوزه‌ها</option><option>کشاورزی و باغداری</option><option>تجارت و مرز</option><option>صنعت و معدن</option><option>گردشگری و میراث</option><option>دامداری و منابع طبیعی</option></select></div>
+<div class="county-grid" id="countyGrid"></div>
+</section>
+<section class="section grid2">
+<div class="panel"><h3>موقعیت راهبردی و ارتباطات</h3><p>قرارگیری استان در شمال‌غرب کشور و هم‌جواری با مرزهای بین‌المللی، زمینه توسعه مبادلات تجاری، حمل‌ونقل، خدمات گمرکی و پیوندهای اقتصادی منطقه‌ای را فراهم می‌کند. گذرگاه‌های مرزی و شبکه جاده‌ای از عناصر مهم اتصال استان به بازارهای پیرامونی هستند.</p><div class="chips"><span class="chip">تجارت مرزی</span><span class="chip">ترانزیت</span><span class="chip">بازارچه‌ها و گمرکات</span></div></div>
+<div class="panel"><h3>اقتصاد و تولید</h3><p>اقتصاد استان بر ترکیبی از کشاورزی و باغداری، صنایع تبدیلی و غذایی، دامداری، فعالیت‌های صنعتی و معدنی و تجارت مرزی استوار است. تکمیل زنجیره ارزش محصولات، توسعه زیرساخت‌های لجستیکی و جذب سرمایه‌گذاری می‌تواند در معرفی فرصت‌های اقتصادی شهرستان‌ها محور قرار گیرد.</p><div class="chips"><span class="chip">صنایع غذایی</span><span class="chip">باغداری</span><span class="chip">صنعت و معدن</span><span class="chip">لجستیک</span></div></div>
+<div class="panel"><h3>میراث و گردشگری</h3><p>تنوع طبیعی و فرهنگی استان، از دریاچه ارومیه و چشم‌اندازهای کوهستانی تا آثار تاریخی، بازارهای سنتی و میراث فرهنگی چندقومیتی، بستر متنوعی برای گردشگری طبیعت، تاریخی و فرهنگی ایجاد کرده است.</p><div class="chips"><span class="chip">میراث تاریخی</span><span class="chip">طبیعت‌گردی</span><span class="chip">فرهنگ و خوراک محلی</span></div></div>
+<div class="panel"><h3>یادداشت درباره داده‌ها و تصاویر</h3><p>آمار جمعیت مربوط به سرشماری ۱۳۹۵ است. پیش از انتشار رسمی، تعداد شهرستان‌ها و مساحت با آخرین داده‌های مراجع استانی تطبیق داده شود. تصاویر کارت‌ها در این نسخه جایگاه تصویری نمونه‌اند؛ برای انتشار، عکس تأییدشده هر شهرستان را جایگزین کنید.</p></div>
+</section>
+<div class="footer">طرح محتوایی و گرافیکی معرفی استان آذربایجان غربی · قابل ویرایش در قالب HTML</div>
+</main>
+<script>
+const counties=[
+["ارومیه","مرکز اداری، خدماتی و دانشگاهی استان؛ قطب بازار، صنایع غذایی و باغداری.","کشاورزی و باغداری","بازار و خدمات","گردشگری و میراث"],
+["بوکان","ظرفیت‌های کشاورزی، دامداری، صنایع غذایی و بازار منطقه‌ای.","کشاورزی و باغداری","دامداری و منابع طبیعی"],
+["خوی","باغداری، به‌ویژه محصولات باغی، تجارت مرزی و پیشینه تاریخی و فرهنگی.","کشاورزی و باغداری","تجارت و مرز","گردشگری و میراث"],
+["میاندوآب","دشت حاصلخیز، کشاورزی و دامداری و ظرفیت صنایع تبدیلی محصولات کشاورزی.","کشاورزی و باغداری","دامداری و منابع طبیعی","صنعت و معدن"],
+["مهاباد","ظرفیت‌های کشاورزی، تجارت و گردشگری فرهنگی و طبیعی.","کشاورزی و باغداری","تجارت و مرز","گردشگری و میراث"],
+["سلماس","باغداری و کشاورزی، موقعیت ارتباطی و آثار تاریخی و فرهنگی.","کشاورزی و باغداری","گردشگری و میراث"],
+["پیرانشهر","تجارت مرزی، جنگل‌ها و چشم‌اندازهای طبیعی و ظرفیت‌های کشاورزی.","تجارت و مرز","کشاورزی و باغداری","گردشگری و میراث"],
+["نقده","کشاورزی و باغداری، دشت‌های حاصلخیز و آثار تاریخی پیرامون حسنلو.","کشاورزی و باغداری","گردشگری و میراث"],
+["سردشت","طبیعت کوهستانی و جنگلی، باغداری و محصولات بومی و گردشگری طبیعت.","دامداری و منابع طبیعی","کشاورزی و باغداری","گردشگری و میراث"],
+["شاهین‌دژ","کشاورزی، دامداری و ظرفیت‌های صنایع کوچک و گردشگری طبیعی.","کشاورزی و باغداری","دامداری و منابع طبیعی","گردشگری و میراث"],
+["تکاب","میراث تاریخی تخت سلیمان، معادن و ظرفیت گردشگری فرهنگی و طبیعی.","صنعت و معدن","گردشگری و میراث"],
+["ماکو","منطقه آزاد، تجارت مرزی، موقعیت ترانزیتی و میراث تاریخی و طبیعی.","تجارت و مرز","صنعت و معدن","گردشگری و میراث"],
+["چالدران","میراث تاریخی و فرهنگی، مراتع و ظرفیت دامداری و گردشگری.","گردشگری و میراث","دامداری و منابع طبیعی"],
+["چایپاره","کشاورزی و باغداری، دامداری و پیوندهای ارتباطی با محور خوی–ماکو.","کشاورزی و باغداری","دامداری و منابع طبیعی"],
+["شوط","کشاورزی و دامداری و قرارگیری در پهنه ارتباطی شمال استان.","کشاورزی و باغداری","دامداری و منابع طبیعی"],
+["پلدشت","تجارت مرزی، کشاورزی و ظرفیت‌های مرتبط با رود ارس و نواحی مرزی.","تجارت و مرز","کشاورزی و باغداری"],
+["چهاربرج","کشاورزی و کشت محصولات زراعی و ظرفیت‌های دامداری و صنایع تبدیلی.","کشاورزی و باغداری","دامداری و منابع طبیعی"],
+["باروق","کشاورزی و باغداری، دامداری و چشم‌اندازهای طبیعی منطقه.","کشاورزی و باغداری","دامداری و منابع طبیعی"],
+["میرآباد","طبیعت جنگلی و کوهستانی، منابع طبیعی و ظرفیت گردشگری طبیعت.","دامداری و منابع طبیعی","گردشگری و میراث"],
+["کشاورز","کشاورزی و دامداری و ظرفیت توسعه صنایع تبدیلی و خدمات پشتیبان تولید.","کشاورزی و باغداری","دامداری و منابع طبیعی"]
+];
+const grid=document.getElementById('countyGrid');
+function render(){let q=document.getElementById('search').value.trim();let f=document.getElementById('filter').value;grid.innerHTML='';let filtered=counties.filter(c=>(!q||(c[0]+c[1]+c.slice(2).join(' ')).includes(q))&&(!f||c.slice(2).includes(f)));filtered.forEach((c,i)=>{let el=document.createElement('article');el.className='county';let tags=c.slice(2).map(t=>`<span>${t}</span>`).join('');el.innerHTML=`<div class="photo"><div class="county-no">${String(counties.indexOf(c)+1).padStart(2,'0')}</div><div class="photo-label">جایگاه تصویر شهرستان</div></div><div class="county-body"><h3>${c[0]}</h3><div class="tagline">ظرفیت‌ها و ویژگی‌های شاخص</div><p>${c[1]}</p><div class="capacity">${tags}</div></div>`;grid.appendChild(el)});if(!filtered.length)grid.innerHTML='<p>موردی یافت نشد.</p>'}
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);render();
+</script>
+</body></html>
